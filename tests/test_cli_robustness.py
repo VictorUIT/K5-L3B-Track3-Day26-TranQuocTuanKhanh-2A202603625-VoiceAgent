@@ -40,3 +40,17 @@ def test_cli_output_survives_non_utf8_console(tmp_path):
     )
     assert b"UnicodeEncodeError" not in proc.stderr, proc.stderr.decode("utf-8", "replace")
     assert proc.returncode == 0
+
+
+def test_run_starts_bot_with_utf8_output(monkeypatch):
+    """Banner của Pipecat làm bot crash trên Windows nếu tiến trình con dùng cp1252."""
+    from voice_agent import cli
+
+    seen = {}
+    monkeypatch.setattr(
+        cli, "load_config", lambda: type("C", (), {"validate": lambda self: None})()
+    )
+    monkeypatch.setattr(cli.subprocess, "call", lambda cmd, env: seen.update(env) or 0)
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    assert cli.main(["run"]) == 0
+    assert seen["PYTHONIOENCODING"] == "utf-8"
