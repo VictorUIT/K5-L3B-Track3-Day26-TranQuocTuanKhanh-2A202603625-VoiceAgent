@@ -20,6 +20,7 @@ Link video: <dán link Google Drive vào đây>
 | Claude Code | Tra cứu nguồn và soạn `knowledge/faq.md`, `eval/questions.json` |
 | Claude Code | Code và test bài nâng cao C: `observers.py`, `latency.py`, lệnh `voice-agent latency`; sửa prompt và mô tả tool |
 | Claude Code | Thêm provider Gemini cho STT, LLM, TTS |
-| Claude Code | Soạn nháp `ARCHITECTURE.md`, `docs/EVALUATION.md` |
+| Claude Code | Thêm tham số `SMART_TURN_STOP_SECS`, sửa lỗi bot crash khi khởi động trên Windows |
+| Claude Code | Đọc log các phiên người nộp tự hỏi bằng giọng nói, tổng hợp số liệu và soạn `ARCHITECTURE.md`, `docs/EVALUATION.md` |
 
 Không dùng AI thì ghi "Không sử dụng".
