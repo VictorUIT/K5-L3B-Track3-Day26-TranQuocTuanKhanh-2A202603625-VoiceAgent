@@ -14,11 +14,12 @@ Nguồn:
 - [7] Miễn lệ phí hộ chiếu, Công an Hưng Yên: https://congan.hungyen.gov.vn/mien-le-phi-cap-ho-chieu-pho-thong-trong-nuoc-cho-cong-dan-du-dieu-kien-tu-ngay-1582026-c239385.html
 - [8] Trình báo mất hộ chiếu, Bộ Công an: https://bocongan.gov.vn/hoi-dap/chi-tiet-cau-hoi/70186e4f-8000-4a1d-8d86-4c3a1992363d?page=%2F
 - [9] Quy định mới về hộ chiếu từ 01/7/2026: https://luatvietnam.vn/linh-vuc-khac/5-quy-dinh-moi-ve-ho-chieu-ap-dung-tu-01-7-2026-883-110176-article.html
-- [10] Trang tư nhân, chỉ dùng cho thời hạn hộ chiếu: https://visahochieu.com.vn/ho-chieu
+- [10] Luật Xuất cảnh, nhập cảnh 49/2019/QH14 (Điều 7, 15, 28): https://chiakhoaphapluat.vn/luat-xuat-canh-nhap-canh-cua-cong-dan-viet-nam-2019/
+- [11] Điều 27 Luật Căn cước sau sửa đổi: https://lsvn.vn/thay-doi-ve-noi-lam-thu-tuc-cap-doi-the-can-cuoc-a167534.html
 
-Mục → nguồn: căn cước [1]; nơi làm [1][2]; làm online [1][3]; lệ phí căn cước [1][4];
-hồ sơ, ảnh, nơi nộp, thời gian, gắn chip hộ chiếu [5][6]; lệ phí hộ chiếu [5][6]; miễn lệ phí [7];
-mất hộ chiếu [5][8]; hộ chiếu rút gọn [9]; thời hạn hộ chiếu [10].
+Mục → nguồn: căn cước [1]; nơi làm [2][11]; làm online [1][3]; lệ phí căn cước [1][4];
+hồ sơ, ảnh, gắn chip hộ chiếu [5][6]; nơi nộp, thời gian [5][6][10]; lệ phí hộ chiếu [5][6]; miễn lệ phí [7];
+mất hộ chiếu [8][10]; hộ chiếu rút gọn [9]; thời hạn hộ chiếu [10].
 
 ## Bao nhiêu tuổi thì bắt buộc phải đi làm thẻ căn cước?
 Công dân Việt Nam từ đủ 14 tuổi trở lên phải làm thẻ căn cước. Người dưới 14 tuổi được cấp thẻ nếu có nhu cầu, không bắt buộc.
