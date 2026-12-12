@@ -34,7 +34,7 @@ from .knowledge import KnowledgeBase
 from .latency import config_label
 from .observers import LatencyObserver
 from .prompts import build_system_prompt
-from .services import build_llm, build_stt, build_tts, build_vad
+from .services import build_llm, build_stt, build_tts, build_turn_strategies, build_vad
 from .tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
 from .transcript import TranscriptLogger
 
@@ -56,6 +56,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
         context,
         user_params=LLMUserAggregatorParams(
             vad_analyzer=build_vad(cfg),
+            user_turn_strategies=build_turn_strategies(cfg),
             # Không cho chen ngang: tắt mic phía agent trong lúc bot đang nói.
             user_mute_strategies=[] if cfg.allow_interruptions else [AlwaysUserMuteStrategy()],
         ),

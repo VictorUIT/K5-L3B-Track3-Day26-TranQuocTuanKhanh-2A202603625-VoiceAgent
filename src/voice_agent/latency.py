@@ -23,6 +23,7 @@ def config_label(cfg: AgentConfig) -> str:
         f"llm={cfg.model_for('llm') or cfg.llm_provider} stt={cfg.model_for('stt')} "
         f"tts={cfg.model_for('tts') or cfg.tts_provider} voice={cfg.tts_voice} "
         f"speed={cfg.tts_speed} vad_stop={cfg.vad_stop_secs} vad_conf={cfg.vad_confidence} "
+        f"smart_turn={cfg.smart_turn_stop_secs} "
         f"max_tokens={cfg.llm_max_tokens} temp={cfg.llm_temperature} "
         f"top_k={cfg.kb_top_k} min_score={cfg.kb_min_score} interrupt={cfg.allow_interruptions}"
     )

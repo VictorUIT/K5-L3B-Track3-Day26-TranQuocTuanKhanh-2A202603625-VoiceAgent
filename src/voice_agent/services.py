@@ -136,3 +136,14 @@ def build_vad(cfg: AgentConfig):
     return SileroVADAnalyzer(
         params=VADParams(confidence=cfg.vad_confidence, stop_secs=cfg.vad_stop_secs)
     )
+
+
+def build_turn_strategies(cfg: AgentConfig):
+    """Mặc định của Pipecat, chỉ đổi thời gian chờ khi smart-turn đoán người dùng chưa nói xong."""
+    from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
+    from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
+    from pipecat.turns.user_stop import TurnAnalyzerUserTurnStopStrategy
+    from pipecat.turns.user_turn_strategies import UserTurnStrategies
+
+    analyzer = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=cfg.smart_turn_stop_secs))
+    return UserTurnStrategies(stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=analyzer)])

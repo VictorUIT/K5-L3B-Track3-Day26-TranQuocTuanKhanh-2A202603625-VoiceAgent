@@ -12,7 +12,13 @@ import pytest
 from voice_agent.cli import ping_provider
 from voice_agent.config import ConfigError, load_config
 from voice_agent.prompts import build_system_prompt
-from voice_agent.services import build_llm, build_stt, build_tts, build_vad
+from voice_agent.services import (
+    build_llm,
+    build_stt,
+    build_tts,
+    build_turn_strategies,
+    build_vad,
+)
 from voice_agent.tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
 
 
@@ -137,3 +143,12 @@ def test_gemini_ping(base_env, monkeypatch, status, ok):
     cfg = load_config({**base_env, "GEMINI_API_KEY": "g-key"})
     assert ping_provider(cfg, "gemini")[0] is ok
     assert "g-key" not in seen["url"] and seen["headers"]["x-goog-api-key"] == "g-key"
+
+
+@pytest.mark.parametrize(("env", "secs"), [({}, 3.0), ({"SMART_TURN_STOP_SECS": "1.5"}, 1.5)])
+def test_smart_turn_wait_is_configurable(base_env, env, secs):
+    cfg = load_config({**base_env, **env})
+    cfg.validate()
+    strategies = build_turn_strategies(cfg)
+    assert strategies.start, "phải giữ strategy bắt đầu lượt mặc định"
+    assert strategies.stop[0]._turn_analyzer.params.stop_secs == secs
