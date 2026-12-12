@@ -6,9 +6,11 @@ Fail ở đây thường do (1) đổi provider mà chưa cập nhật services.
 
 from __future__ import annotations
 
+import httpx
 import pytest
 
-from voice_agent.config import load_config
+from voice_agent.cli import ping_provider
+from voice_agent.config import ConfigError, load_config
 from voice_agent.prompts import build_system_prompt
 from voice_agent.services import build_llm, build_stt, build_tts, build_vad
 from voice_agent.tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
@@ -39,6 +41,20 @@ def test_bot_module_imports():
             "DeepgramSTTService",
             "AnthropicLLMService",
             "CartesiaTTSService",
+        ),
+        (
+            {
+                "OPENAI_API_KEY": "",
+                "GEMINI_API_KEY": "gemini-test",
+                "LLM_PROVIDER": "gemini",
+                "STT_PROVIDER": "gemini",
+                "TTS_PROVIDER": "gemini",
+                "TTS_VOICE": "Kore",
+                "TTS_INSTRUCTIONS": "Giọng ấm",
+            },
+            "GeminiSTTService",
+            "GoogleLLMService",
+            "GeminiTTSService",
         ),
     ],
 )
@@ -91,3 +107,33 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+
+
+def test_tool_schema_lists_topics_and_prompt_rejects_irrelevant_hits(base_env):
+    from voice_agent.knowledge import KnowledgeBase
+
+    cfg = load_config(base_env)
+    schema = knowledge_tool_schema(KnowledgeBase.from_file(cfg.knowledge_path))
+    assert "- Câu hỏi?" in schema.properties["query"]["description"]
+    assert "cả khi found=true" in build_system_prompt(cfg)
+
+
+def test_gemini_rejects_openai_voice(base_env):
+    env = {**base_env, "TTS_PROVIDER": "gemini", "GEMINI_API_KEY": "x", "TTS_VOICE": "marin"}
+    with pytest.raises(ConfigError, match="TTS_VOICE"):
+        load_config(env).validate()
+
+
+@pytest.mark.parametrize(("status", "ok"), [(200, True), (400, False), (429, False)])
+def test_gemini_ping(base_env, monkeypatch, status, ok):
+    """Key đi trong header, không nằm trong URL (URL hay bị ghi vào log)."""
+    seen = {}
+
+    def fake_get(url, headers, timeout):
+        seen.update(url=url, headers=headers)
+        return httpx.Response(status)
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    cfg = load_config({**base_env, "GEMINI_API_KEY": "g-key"})
+    assert ping_provider(cfg, "gemini")[0] is ok
+    assert "g-key" not in seen["url"] and seen["headers"]["x-goog-api-key"] == "g-key"

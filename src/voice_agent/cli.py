@@ -75,6 +75,10 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
             "https://api.anthropic.com/v1/models",
             {"x-api-key": key, "anthropic-version": "2023-06-01"},
         ),
+        "gemini": (
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            {"x-goog-api-key": key},
+        ),
         "deepgram": ("https://api.deepgram.com/v1/projects", {"Authorization": f"Token {key}"}),
         "cartesia": (
             "https://api.cartesia.ai/voices",
@@ -88,7 +92,8 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
         return False, f"không kết nối được ({exc.__class__.__name__})"
     if status == 200:
         return True, "key hợp lệ"
-    if status in (401, 403):
+    # Gemini trả 400 (không phải 401) khi key sai.
+    if status in (401, 403) or (provider == "gemini" and status == 400):
         return False, f"key bị từ chối (HTTP {status})"
     if status == 429:
         return False, "hết quota / bị giới hạn (HTTP 429)"

@@ -12,14 +12,15 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-LLM_PROVIDERS = ("openai", "anthropic")
-STT_PROVIDERS = ("openai", "deepgram")
-TTS_PROVIDERS = ("openai", "cartesia")
+LLM_PROVIDERS = ("openai", "anthropic", "gemini")
+STT_PROVIDERS = ("openai", "deepgram", "gemini")
+TTS_PROVIDERS = ("openai", "cartesia", "gemini")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
+    "gemini": "GEMINI_API_KEY",
     "deepgram": "DEEPGRAM_API_KEY",
     "cartesia": "CARTESIA_API_KEY",
 }
@@ -27,9 +28,12 @@ API_KEY_ENV = {
 DEFAULT_MODELS = {
     ("llm", "openai"): "gpt-4.1-mini",
     ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
+    ("llm", "gemini"): "gemini-3.5-flash-lite",
     ("stt", "openai"): "gpt-4o-transcribe",
+    ("stt", "gemini"): "gemini-3.5-transcribe-live",
     ("stt", "deepgram"): "nova-3",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
+    ("tts", "gemini"): "gemini-3.8-flash-lite-tts",
     ("tts", "cartesia"): "",  # để Pipecat chọn mặc định
 }
 
@@ -105,6 +109,10 @@ class AgentConfig:
             errors.append(f"KNOWLEDGE_PATH không tồn tại: {self.knowledge_path}")
         if self.tts_provider == "cartesia" and not _looks_like_uuid(self.tts_voice):
             errors.append("TTS_VOICE với cartesia phải là voice id dạng UUID")
+        # Giọng OpenAI viết thường (marin); giọng Gemini viết hoa chữ đầu (Kore) hoặc "voice_...".
+        gemini_voice = self.tts_voice[:1].isupper() or self.tts_voice.startswith("voice_")
+        if self.tts_provider == "gemini" and not gemini_voice:
+            errors.append("TTS_VOICE với gemini phải là giọng Gemini, ví dụ Kore, Aoede, Puck")
 
         for provider in sorted(self.required_providers()):
             env_name = API_KEY_ENV.get(provider)
