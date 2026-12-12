@@ -1,17 +1,21 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, latency, run, submission-check}."""
 
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import format_group, summarize
 from .tools import search_knowledge
+from .transcript import LOG_DIR
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
 
@@ -117,6 +121,18 @@ def cmd_eval(args: argparse.Namespace) -> int:
     return 0 if acc >= MIN_EVAL_ACCURACY else 1
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    # PowerShell và cmd không tự mở rộng dấu *, nên tự xử lý ở đây.
+    patterns = args.paths or [str(LOG_DIR / "transcript-*.jsonl")]
+    paths = [Path(p) for pattern in patterns for p in sorted(glob.glob(pattern))]
+    groups = summarize(paths)
+    if not groups:
+        print("Chưa có số đo latency. Chạy `voice-agent run` và hỏi vài câu trước.")
+        return 1
+    print("\n\n".join(format_group(g) for g in groups))
+    return 0
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     """Chạy Pipecat runner. Runner cần ``bot()`` nằm trong module __main__."""
     try:
@@ -213,6 +229,10 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("eval", help="Đo retrieval accuracy trên eval/questions.json (offline)")
     ev.add_argument("--path", default=EVAL_PATH)
     ev.set_defaults(func=cmd_eval)
+
+    lat = sub.add_parser("latency", help="Trung bình và p90 latency theo cấu hình, từ transcript")
+    lat.add_argument("paths", nargs="*", help="Mặc định: logs/transcript-*.jsonl")
+    lat.set_defaults(func=cmd_latency)
 
     run = sub.add_parser("run", help="Chạy voice agent, mở http://localhost:7860/client")
     run.add_argument("--host", default="localhost")

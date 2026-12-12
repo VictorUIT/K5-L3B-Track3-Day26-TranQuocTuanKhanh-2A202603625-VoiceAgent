@@ -29,8 +29,14 @@ def search_knowledge(kb: KnowledgeBase, cfg: AgentConfig, query: str) -> dict[st
     }
 
 
-def knowledge_tool_schema():
+def knowledge_tool_schema(kb: KnowledgeBase | None = None):
+    """Có ``kb`` thì liệt kê chủ đề, để LLM viết lại câu văn nói bằng từ trong tài liệu."""
     from pipecat.adapters.llm.schemas.function_schema import FunctionSchema
+
+    query_help = "Câu hỏi của người dùng, viết lại ngắn gọn, đủ từ khoá."
+    if kb is not None:
+        topics = "\n".join(f"- {e.question}" for e in kb.entries)
+        query_help += f" Ưu tiên dùng từ trong các chủ đề có sẵn:\n{topics}"
 
     return FunctionSchema(
         name=SEARCH_KNOWLEDGE,
@@ -41,7 +47,7 @@ def knowledge_tool_schema():
         properties={
             "query": {
                 "type": "string",
-                "description": "Câu hỏi của người dùng, viết lại ngắn gọn, đủ từ khoá.",
+                "description": query_help,
             }
         },
         required=["query"],
