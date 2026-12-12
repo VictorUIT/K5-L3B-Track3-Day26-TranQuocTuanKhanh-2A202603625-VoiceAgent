@@ -1,5 +1,8 @@
 # Day 26 — Multimodal 2: Voice Agent hỏi đáp
 
+> **Bài nộp:** trợ lý giọng nói về thủ tục căn cước và hộ chiếu, có đo latency tự động (bài nâng cao C).
+> Xem [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/EVALUATION.md`](docs/EVALUATION.md) và [`report/README.md`](report/README.md).
+
 Track 3A / 3B · Voice model & agent
 
 | | |
@@ -75,7 +78,8 @@ sequenceDiagram
 
 ## 1. Cài đặt (≈ 5 phút)
 
-Yêu cầu Python 3.11–3.14, trình duyệt Chrome/Edge có micro, và **một OpenAI API key**.
+Yêu cầu Python 3.11–3.14, trình duyệt Chrome/Edge có micro, và **một Gemini API key**
+(bài này mặc định dùng Gemini; vẫn dùng được OpenAI bằng cách đổi provider trong `.env`).
 
 macOS / Linux (bash):
 
@@ -101,7 +105,7 @@ Copy-Item .env.example .env
 
 Nếu PowerShell chặn `Activate.ps1`, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` rồi kích hoạt lại.
 
-Mở `.env`, thay `OPENAI_API_KEY=sk-replace_me` bằng key thật. Các giá trị khác giữ mặc định.
+Mở `.env`, thay `GEMINI_API_KEY=replace_me` bằng key thật. Các giá trị khác giữ mặc định.
 
 Kiểm tra:
 
@@ -127,6 +131,7 @@ Lệnh offline hữu ích (không cần mic, không gọi API):
 ```bash
 voice-agent ask "độ trễ là gì"     # xem tool search_knowledge trả gì
 voice-agent eval                   # retrieval accuracy trên eval/questions.json
+voice-agent latency                # latency trung bình và p90 theo cấu hình, từ logs/
 ```
 
 ## 3. Tuỳ chỉnh bằng `.env`
@@ -135,9 +140,9 @@ voice-agent eval                   # retrieval accuracy trên eval/questions.jso
 | --- | --- | --- |
 | Agent | `AGENT_NAME`, `AGENT_PERSONA`, `AGENT_GREETING`, `AGENT_LANGUAGE` | Tên, tính cách, câu chào, ngôn ngữ |
 | Kiến thức | `KNOWLEDGE_PATH`, `KB_TOP_K`, `KB_MIN_SCORE` | File tài liệu, số kết quả, ngưỡng "tìm thấy" |
-| LLM | `LLM_PROVIDER` (`openai`/`anthropic`), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | `LLM_BASE_URL` dùng cho endpoint tương thích OpenAI (Groq, OpenRouter, Ollama…) |
-| STT | `STT_PROVIDER` (`openai`/`deepgram`), `STT_MODEL` | Nhận dạng giọng nói |
-| TTS | `TTS_PROVIDER` (`openai`/`cartesia`), `TTS_MODEL`, `TTS_VOICE`, `TTS_SPEED`, `TTS_INSTRUCTIONS` | Giọng đọc |
+| LLM | `LLM_PROVIDER` (`openai`/`anthropic`/`gemini`), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | `LLM_BASE_URL` dùng cho endpoint tương thích OpenAI (Groq, OpenRouter, Ollama…) |
+| STT | `STT_PROVIDER` (`openai`/`deepgram`/`gemini`), `STT_MODEL` | Nhận dạng giọng nói |
+| TTS | `TTS_PROVIDER` (`openai`/`cartesia`/`gemini`), `TTS_MODEL`, `TTS_VOICE`, `TTS_SPEED`, `TTS_INSTRUCTIONS` | Giọng đọc |
 | Turn-taking | `VAD_STOP_SECS`, `VAD_CONFIDENCE`, `ALLOW_INTERRUPTIONS` | Khi nào coi là nói xong, có cho ngắt lời không |
 
 Cách chỉnh từng tham số và trade-off: [`docs/02-tuning.md`](docs/02-tuning.md).

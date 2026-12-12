@@ -10,8 +10,22 @@ Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu
 Dán kết quả dòng cuối của `voice-agent eval`:
 
 ```text
-TODO
+Retrieval accuracy: 92% (23/25)
 ```
+
+`voice-agent eval` chỉ chấm kết quả đứng đầu. Quá trình cải thiện, đo ngày 13/12/2026:
+
+| Lần đo | Bộ câu | Kết quả |
+| --- | --- | ---: |
+| Heading viết theo văn bản luật | `eval/questions.json` | 68% (17/25) |
+| Thêm từ đời thường vào heading (đánh rơi, passport, mấy ngày…) | `eval/questions.json` | 92% (23/25) |
+| Như trên, câu mới chưa dùng để chỉnh, bộ 1 | 15 câu | 53% (8/15) |
+| Chỉnh heading thêm một lượt | `eval/questions.json` | 92% (23/25) |
+| Như trên, câu mới chưa dùng để chỉnh, bộ 2 | 13 câu | 46% (6/13) |
+
+92% là con số lạc quan, vì heading đã được chỉnh theo chính bộ câu này. Với câu mới, tìm kiếm từ khóa thô
+chỉ đúng khoảng một nửa. Vì vậy agent lấy 3 kết quả, cho LLM viết lại câu hỏi theo chủ đề có sẵn, và từ
+chối khi kết quả lạc đề. Hiệu quả của ba biện pháp này phải xem ở kết quả giọng nói bên dưới.
 
 ## 2. Kết quả bằng giọng nói
 
