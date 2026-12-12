@@ -92,7 +92,7 @@ Phần đánh giá 25 câu trong `docs/EVALUATION.md` dùng cấu hình này.
 | --- | --- | --- |
 | Câu hỏi ngoài tài liệu | Từ chối lịch sự, gợi ý chủ đề khác | Đạt, 5/5 câu ngoài phạm vi |
 | STT nghe sai / câu mơ hồ | Hỏi lại một câu ngắn | Đạt. Ở phiên #3, STT nghe thành "Em đẫm đời chân cước rồi", bot nói chưa nghe rõ và hỏi lại |
-| Người dùng ngắt lời | Bot dừng nói ngay và nghe câu mới | Xem video demo |
+| Người dùng ngắt lời | Bot dừng nói ngay và nghe câu mới | Đạt, có trong video demo (phiên `8ce65a4c`). Bot ngừng phát tiếng khoảng 0.01s sau khi phát hiện người dùng nói chen, rồi trả lời câu mới |
 | Provider lỗi 401/429/timeout | Báo lỗi rõ ràng, không im lặng | Một phần. Key sai: `voice-agent check --online` báo "key bị từ chối". Hết lượt TTS (429): bot vẫn hiểu câu hỏi nhưng **im lặng**, lỗi chỉ hiện trong log. Timeout: chưa thử |
 | Người dùng im lặng lâu | Bot chờ, không tự nói | Chưa kiểm tra có chủ đích |
 
