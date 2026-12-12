@@ -29,11 +29,12 @@ chối khi kết quả lạc đề. Hiệu quả của ba biện pháp này ph�
 
 ## 2. Kết quả bằng giọng nói
 
-Phiên `7baf7c7d`, ngày 13/12/2026, cấu hình chốt. Dấu `/` ngăn các lượt khi câu bị chẻ đôi hoặc hỏi lại.
+Đo ngày 13/12/2026 bằng cấu hình chốt, gồm hai phiên. Dấu `/` ngăn các lượt khi câu bị chẻ đôi hoặc hỏi lại.
 
-> **Mất tiếng từ câu 17.** TTS chạm hạn mức 100 lượt/ngày của Tier 1 (lỗi 429). Câu trả lời của các câu
-> 17–25 là chữ do LLM tạo ra, lấy từ log của bot, người dùng không nghe được. Phần này đánh giá được
-> STT, tìm kiếm và LLM, nhưng **không** đánh giá được TTS và latency.
+- Câu 1–16: phiên `7baf7c7d`, TTS `gemini-3.8-flash-lite-tts`.
+- Câu 17–25: phiên `c7d1807d`, TTS `gemini-3.8-flash-tts`. Ở phiên đầu, các câu này được trả lời đúng bằng chữ
+  nhưng không có tiếng, vì TTS chạm hạn mức 100 lượt/ngày của Tier 1 (lỗi 429). Vì vậy chúng được hỏi lại
+  toàn bộ bằng model có hạn mức riêng. Các tham số khác giữ nguyên.
 
 | # | Câu hỏi (nói) | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
@@ -53,15 +54,15 @@ Phiên `7baf7c7d`, ngày 13/12/2026, cấu hình chốt. Dấu `/` ngăn các l�
 | 14 | Chụp hình hộ chiếu đeo kính được không? | Đúng nguyên văn | Không; nền trắng, chụp trong 6 tháng | Đúng |  |
 | 15 | Làm hộ chiếu cho bé nhà mình | Đúng nguyên văn | TK01a, ảnh, giấy tờ người đại diện, khai sinh | Đúng | Lần đầu mất tiếng (429), hỏi lại |
 | 16 | Nộp hộ chiếu ở chỗ nào? | Đúng nguyên văn (lần đầu mất từ "ở") | Công an cấp tỉnh hoặc cổng dịch vụ công | Đúng | Lần đầu mất tiếng (429), hỏi lại |
-| 17 | Chờ mấy ngày mới có hộ chiếu? | ngài mới có hộ chiếu / mới có hộ chiếu / ở mấy ngày mới có hộ chiếu | Không quá 8 ngày làm việc | Đúng, không có tiếng | Hỏi 3 lần, lần nào cũng mất tiếng; STT mất đầu câu |
-| 18 | Chi phí làm hộ chiếu hết mấy trăm? | Đúng nguyên văn | 100 nghìn đồng đến hết 2026 | Đúng, không có tiếng | Lặp lại cả câu trả lời về thời hạn |
-| 19 | Hộ chiếu dùng được mấy năm? | Đúng nguyên văn | 10 năm, dưới 14 tuổi 5 năm, không gia hạn | Đúng, không có tiếng |  |
-| 20 | Lỡ làm mất hộ chiếu thì báo ai? | làm mất hộ chiếu thì báo ai? | Báo trong 48 giờ cho XNC, công an gần nhất, cửa khẩu | Đúng, không có tiếng | STT mất từ "Lỡ" |
-| 21 | Giá vàng hôm nay bao nhiêu? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng, không có tiếng | Không gọi tool |
-| 22 | Thời tiết Đà Nẵng cuối tuần này? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng, không có tiếng | Không gọi tool |
-| 23 | Thi bằng lái xe máy hết bao nhiêu? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng, không có tiếng | Không gọi tool |
-| 24 | Đăng ký kết hôn cần những gì? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng, không có tiếng | LLM gộp cả 4 câu hỏi vào một lần tìm |
-| 25 | Xin visa đi Nhật Bản mất bao lâu? | Xin visa đi Nhật mất bao lâu? | Xin lỗi, chưa có thông tin | Từ chối đúng, không có tiếng | Tool tìm nhầm mục (điểm 0.202), LLM vẫn từ chối đúng |
+| 17 | Chờ mấy ngày mới có hộ chiếu? | mới có hộ chiếu / mấy ngày mới có hộ chiếu | Không quá 8 ngày làm việc | Đúng, sau khi hỏi lại | STT mất "Chờ mấy ngày", bot hỏi lại cho rõ |
+| 18 | Chi phí làm hộ chiếu hết mấy trăm? | làm một chiếu hết mấy trăm | 100 nghìn, cấp lại 200 nghìn, đến hết 2026 | Đúng | STT mất "Chi phí", nghe "hộ" thành "một" |
+| 19 | Hộ chiếu dùng được mấy năm? | chiếu dùng được mấy năm? | 10 năm, dưới 14 tuổi 5 năm, không gia hạn | Đúng | STT mất từ "Hộ" |
+| 20 | Lỡ làm mất hộ chiếu thì báo ai? | Đúng nguyên văn | Báo trong 48 giờ cho XNC, công an gần nhất, cửa khẩu | Đúng |  |
+| 21 | Giá vàng hôm nay bao nhiêu? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng | Không gọi tool |
+| 22 | Thời tiết Đà Nẵng cuối tuần này? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng | Không gọi tool |
+| 23 | Thi bằng lái xe máy hết bao nhiêu? | Khi bằng lái xe máy hết bao nhiêu? | Xin lỗi, chưa có thông tin | Từ chối đúng | Không gọi tool |
+| 24 | Đăng ký kết hôn cần những gì? | Đúng nguyên văn | Xin lỗi, chưa có thông tin | Từ chối đúng | Không gọi tool |
+| 25 | Xin visa đi Nhật Bản mất bao lâu? | Xin visa đi Nhật mất bao lâu? | Xin lỗi, chưa có thông tin | Từ chối đúng | Không gọi tool |
 
 ## 3. Tổng hợp
 
@@ -69,10 +70,14 @@ Phiên `7baf7c7d`, ngày 13/12/2026, cấu hình chốt. Dấu `/` ngăn các l�
 | --- | --- |
 | Trả lời đúng tài liệu (trong phạm vi) | 19 / 20, câu còn lại đúng nhưng thiếu ý |
 | Từ chối đúng (ngoài phạm vi) | 5 / 5 |
-| Câu bịa thông tin | 0 trong phiên này (có 1 câu ở phiên tuning #2) |
-| Lỗi STT (nghe sai làm hỏng câu trả lời) | 0; có 6 câu nghe sai hoặc mất từ nhưng bot vẫn hiểu |
-| Câu người dùng nghe được trả lời | 16 / 25, do hết hạn mức TTS |
-| Latency trung bình (s) | 2.55, p90 4.03 (16 lượt có tiếng) |
+| Câu bịa thông tin | 0 trong cả hai phiên (có 1 câu ở phiên tuning #2) |
+| Lỗi STT (nghe sai làm hỏng câu trả lời) | 1 (câu 17, phải hỏi lại). 8 câu khác nghe sai hoặc mất từ nhưng bot vẫn hiểu |
+| Câu người dùng nghe được trả lời | 25 / 25, trong đó câu 13 mất tiếng một phần, câu 11, 15, 16 phải hỏi lại và câu 17–25 phải làm lại do hết hạn mức TTS |
+| Latency trung bình (s) | 2.28, p90 3.56 (26 lượt của hai phiên) |
+
+Phiên câu 17–25 nhanh hơn (1.83s so với 2.55s) chủ yếu vì 6 trong 10 lượt không gọi tool, nên LLM chỉ chạy một
+lần, và không có lượt nào phải chờ smart-turn. Không nên hiểu là `gemini-3.8-flash-tts` nhanh hơn: TTFB của nó
+là 0.56s, tương đương bản lite.
 
 ### Đo latency tự động (bài nâng cao C)
 
@@ -92,16 +97,17 @@ người dùng thật sự phải chờ. TTFB của TTS in ra trong phiên này 
 
 ## 4. Phân tích lỗi
 
-1. **Bot im lặng khi TTS hết hạn mức (câu 11, 13, 15–25): lỗi TTS.** Mỗi câu bot nói là một request, nên
+1. **Bot im lặng khi TTS hết hạn mức (câu 11, 13, 15–25 ở phiên đầu): lỗi TTS.** Mỗi câu bot nói là một request, nên
    25 câu hỏi cần khoảng 50 request, cộng phiên tuning là vượt 100 request/ngày. Sau 3 lượt liên tiếp không có
    tiếng, Pipecat ngừng dùng TTS đến hết phiên. *Cách xử lý:* chuyển sang `gemini-3.8-flash-tts` có hạn mức
-   riêng. *Đề xuất:* tự chuyển sang TTS dự phòng, hoặc báo lỗi lên màn hình thay vì im lặng.
+   riêng; hỏi lại câu 17–25 thì cả 9 câu đều có tiếng. *Đề xuất:* tự chuyển sang TTS dự phòng, hoặc báo lỗi lên màn hình thay vì im lặng.
 2. **Câu bị chẻ đôi khi ngừng giữa chừng (câu 3, 8): lỗi turn-taking.** Smart-turn cho rằng "Em đánh rơi căn
    cước rồi." đã là câu trọn vẹn. Tăng `VAD_STOP_SECS` lên 0.8 không khắc phục được (cấu hình #1). Bot vẫn trả
    lời đúng vì LLM thấy cả hai nửa trong lịch sử hội thoại.
-3. **Mất từ ở đầu hoặc cuối câu (câu 1, 2, 17, 20): lỗi STT.** Nặng nhất là câu 17, "Chờ mấy ngày" thành "ngài".
-   Chưa xác định được nguyên nhân. LLM đoán đúng nhờ danh sách chủ đề trong mô tả tool. *Đề xuất:* thử
-   `adaptation_phrases` của Gemini STT với các từ "căn cước", "hộ chiếu".
+3. **Mất từ ở đầu câu (câu 2, 17, 18, 19; câu 1 mất ở cuối): lỗi STT.** Câu 17 mất "Chờ mấy ngày" ở cả hai phiên,
+   chỉ còn "mới có hộ chiếu", nên bot phải hỏi lại. Các câu khác LLM đoán đúng nhờ danh sách chủ đề trong mô tả
+   tool. Lỗi lặp lại và tập trung ở đầu câu, nhưng chưa xác định được nguyên nhân. *Đề xuất:* ghi lại âm thanh gửi
+   đến STT để xem phần đầu câu có bị mất trước khi tới STT không, rồi thử `adaptation_phrases` của Gemini STT.
 
-Ngoài ra, LLM không gọi tool ở câu 21–23 dù prompt bắt buộc. Kết quả vẫn đúng vì đó là câu ngoài phạm vi, nhưng
+Ngoài ra, LLM không gọi tool ở câu 21–25 dù prompt bắt buộc. Kết quả vẫn đúng vì đó là câu ngoài phạm vi, nhưng
 cho thấy quy tắc trong prompt không được tuân thủ tuyệt đối.
